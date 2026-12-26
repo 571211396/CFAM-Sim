@@ -1,0 +1,7 @@
+kind,x,y,z,speed,laser_W,duration_s,layer,track,material,width,fiber_deg
+deposit,9,1,1.9,750,0.065,,2,pass_y1,2,2.15,0
+travel,9,3,1.9,1080,0,,,,,,
+deposit,0,3,1.9,810,0.052,,2,pass_y3,1,2.2,180
+travel,4.5,0,2.7,1275,0,,,,,,
+deposit,4.5,4,2.7,525,0.055,,3,pass_cross,2,2.8,90
+cool,4.5,4,2.7,,0,5/4,,,,,

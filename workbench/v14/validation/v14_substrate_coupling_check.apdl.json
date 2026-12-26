@@ -1,0 +1,372 @@
+{
+  "backend": "AUTO",
+  "boundaries": {
+    "ambient_K": 298.5,
+    "film_W_m2K": 22,
+    "fixture": {
+      "release": "explicit_event",
+      "type": "clamp_all"
+    },
+    "initial_K": 298.5,
+    "radiation": {
+      "emissivity": 0.7,
+      "enabled": true,
+      "environment_K": 293.15
+    },
+    "release_max_K": 306.0,
+    "release_max_delta_alpha": 0.015
+  },
+  "case_class": "validation",
+  "existing": [],
+  "laser": {
+    "cutoff_sigma": 3,
+    "power_basis": "effective_W",
+    "radius_m": 0.0017,
+    "source": "逐束有效功率和出处由项目填写"
+  },
+  "laser_system": {
+    "heads": [],
+    "sources": [
+      {
+        "active_kinds": [
+          "deposit"
+        ],
+        "cutoff_radius_ratio": 3,
+        "enabled": true,
+        "id": "laser_a",
+        "offset_frame": "NOZZLE_LOCAL",
+        "offset_m": [
+          0.0006,
+          0,
+          0
+        ],
+        "power": {
+          "W": 0.02,
+          "basis": "EFFECTIVE_W",
+          "source": "Synthetic validation input"
+        },
+        "radius_m": 0.00055,
+        "surface": {
+          "type": "TOPMOST"
+        },
+        "tracking": "FOLLOW_NOZZLE"
+      },
+      {
+        "active_kinds": [
+          "deposit"
+        ],
+        "cutoff_radius_ratio": 3,
+        "enabled": true,
+        "id": "laser_b",
+        "offset_frame": "NOZZLE_LOCAL",
+        "offset_m": [
+          -0.0004,
+          0,
+          0
+        ],
+        "power": {
+          "W": 0.01,
+          "basis": "EFFECTIVE_W",
+          "source": "Synthetic validation input"
+        },
+        "radius_m": 0.00055,
+        "surface": {
+          "type": "TOPMOST"
+        },
+        "tracking": "FOLLOW_NOZZLE"
+      }
+    ]
+  },
+  "materials": [
+    {
+      "classification": "SYNTHETIC_BENCHMARK",
+      "cure": {
+        "reactive": false
+      },
+      "id": 1,
+      "mechanical": {
+        "alpha_range": [
+          0.0,
+          1.0
+        ],
+        "chemical": {
+          "definition": "NONE"
+        },
+        "classification": "SYNTHETIC_BENCHMARK",
+        "elastic": [
+          {
+            "E_xyz_Pa": [
+              3900000000,
+              2900000000,
+              2500000000
+            ],
+            "G12_23_13_Pa": [
+              1000000000,
+              900000000,
+              850000000
+            ],
+            "nu12_23_13": [
+              0.22,
+              0.21,
+              0.19
+            ]
+          }
+        ],
+        "elastic_alpha": [
+          0.0
+        ],
+        "elastic_temperature_K": [
+          299
+        ],
+        "initial_reference": "ACCEPTED_INITIAL_STATE",
+        "reference_K": 299,
+        "reference_alpha": 0.0,
+        "source": "Numerical verification inputs only. No experimental resin or fibre properties.",
+        "symmetry": "orthotropic",
+        "temperature_range_K": [
+          285,
+          390
+        ],
+        "thermal": {
+          "definition": "INSTANTANEOUS",
+          "directional_1_K": [
+            [
+              6e-06,
+              3.1e-05,
+              3.5e-05
+            ]
+          ],
+          "temperature_K": [
+            299
+          ]
+        }
+      },
+      "name": "合成基板 · 数值校核",
+      "polymer_family": "NON_POLYMER",
+      "source": "Synthetic software verification. No measured polymer or fibre properties.",
+      "thermal": {
+        "birth_K": 299,
+        "conductivity_W_mK": [
+          1.4,
+          0.29,
+          0.23
+        ],
+        "density_kg_m3": 1420,
+        "heat_capacity_J_kgK": 1220,
+        "optical": {},
+        "temperature_table": {
+          "conductivity_W_mK": [
+            [
+              1.3299999999999998,
+              0.27549999999999997,
+              0.2185
+            ],
+            [
+              1.4,
+              0.29,
+              0.23
+            ],
+            [
+              1.554,
+              0.3219,
+              0.2553
+            ]
+          ],
+          "heat_capacity_J_kgK": [
+            1177.3,
+            1220,
+            1287.1
+          ],
+          "temperature_K": [
+            285,
+            320.0,
+            390
+          ]
+        },
+        "valid_T_K": [
+          285,
+          390
+        ]
+      }
+    },
+    {
+      "classification": "SYNTHETIC_BENCHMARK",
+      "cure": {
+        "deposited_alpha": 0.08,
+        "enthalpy_basis": "PER_MASS_OF_RESIN",
+        "existing_alpha": 0.41,
+        "law": {
+          "A2_s_inv": 7.8,
+          "A_s_inv": 3.2,
+          "E2_J_mol": 8000,
+          "E_J_mol": 6500,
+          "alpha_range": [
+            0,
+            1
+          ],
+          "id": "S2 Kamal–Sourour",
+          "m": 1.2,
+          "model": "kamal_sourour",
+          "n": 1.1,
+          "source": "Selected synthetic algorithm benchmark",
+          "temperature_range_K": [
+            285,
+            390
+          ]
+        },
+        "reaction_enthalpy_J_kg": 75000,
+        "reactive": true,
+        "resin_mass_fraction": 0.38
+      },
+      "id": 2,
+      "mechanical": {
+        "E_Pa": 3100000000,
+        "cte_per_K": [
+          2.6e-05,
+          2.6e-05,
+          2.6e-05
+        ],
+        "gel_alpha": 0.105,
+        "line_shrinkage_per_alpha": [
+          0.004,
+          0.004,
+          0.004
+        ],
+        "nu": 0.28,
+        "symmetry": "isotropic"
+      },
+      "name": "合成打印料 · 数值校核",
+      "source": "Synthetic software verification. No measured polymer or fibre properties.",
+      "thermal": {
+        "birth_K": 298,
+        "conductivity_W_mK": [
+          1.9,
+          0.37,
+          0.26
+        ],
+        "density_kg_m3": 1530,
+        "heat_capacity_J_kgK": 1050,
+        "optical": {},
+        "temperature_table": {
+          "conductivity_W_mK": [
+            [
+              1.805,
+              0.3515,
+              0.247
+            ],
+            [
+              1.9,
+              0.37,
+              0.26
+            ],
+            [
+              2.109,
+              0.4107,
+              0.2886
+            ]
+          ],
+          "heat_capacity_J_kgK": [
+            1013.25,
+            1050,
+            1107.75
+          ],
+          "temperature_K": [
+            285,
+            320.0,
+            390
+          ]
+        },
+        "valid_T_K": [
+          285,
+          390
+        ]
+      }
+    }
+  ],
+  "mode": "THERMAL_CURE_RESIDUAL",
+  "outputs": {
+    "fields": [
+      "temperature",
+      "energy"
+    ]
+  },
+  "overlap_policy": "FIRST_DEPOSITION_OWNS_CELL",
+  "path": {
+    "events": [],
+    "format": "events_si"
+  },
+  "project_id": "v14_coupled_check",
+  "resources": {
+    "rss_GiB": 4,
+    "threads": 4,
+    "wall_seconds": 1200,
+    "working_GiB": 12
+  },
+  "results": [],
+  "schema": "APDL_RESEARCH_PROJECT_V1",
+  "solver": {
+    "checkpoint_steps": null,
+    "max_step_s": "1/20",
+    "thermal_channel": "PRODUCTION"
+  },
+  "substrate_print": {
+    "deposition": {
+      "clearance_m": 0.0005,
+      "cool_s": "3/2",
+      "height_m": 0.0004,
+      "layer_wait_s": "0",
+      "length_m": 0.003,
+      "mesh_m": [
+        0.00075,
+        0.0005,
+        0.0004
+      ],
+      "pitch_m": 0.001,
+      "release_at_end": true,
+      "retract_s": "0",
+      "speed_m_s": 0.006,
+      "track_wait_s": "0",
+      "travel_m_s": 0.012,
+      "width_m": 0.001
+    },
+    "layers": [
+      {
+        "angle_deg": 0.0,
+        "material": 2,
+        "order": [],
+        "pattern": "SAME_DIRECTION",
+        "prebuilt": false,
+        "track_overrides": {},
+        "tracks": 1
+      }
+    ],
+    "schema": "APDL_SUBSTRATE_TRACKS_V2",
+    "substrate": {
+      "bottom": {
+        "type": "AMBIENT"
+      },
+      "dimensions_m": [
+        0.005,
+        0.003,
+        0.0008
+      ],
+      "initial_K": 298.5,
+      "material": 1,
+      "material_angle_deg": 0.0,
+      "mesh_m": [
+        0.001,
+        0.001,
+        0.0004
+      ],
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "title": "V1.4 synthetic substrate temperature table, radiation, cure and stress",
+  "units": "SI",
+  "verify_feedback_temperature_signal": true,
+  "workbench_thermal_engine": "V14"
+}

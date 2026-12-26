@@ -1,0 +1,49 @@
+{
+  "schema": "APDL_RESEARCH_PROJECT_V1",
+  "units": "SI",
+  "project_id": "synthetic_template",
+  "title": "三道三层热固性复合材料 · 合成配置模板",
+  "case_class": "validation",
+  "mode": "COUPLED",
+  "geometry": {"dimensions_m": [0.008, 0.006, 0.0033], "xy_divisions": [4, 3], "layer_thickness_m": [0.0012, 0.0011, 0.001]},
+  "existing": [
+    {"layer": 1, "track": "support", "material": 1, "width_m": 0.006, "fiber_angle_deg": 0, "xy_bounds_m": [0, 0.008, 0, 0.006]}
+  ],
+  "overlap_policy": "FIRST_DEPOSITION_OWNS_CELL",
+  "materials": [
+    {
+      "id": 1, "name": "Synthetic laminate S1", "classification": "SYNTHETIC_BENCHMARK",
+      "source": "Numerical verification inputs only. No experimental resin or fibre properties.",
+      "thermal": {"density_kg_m3": 1420, "heat_capacity_J_kgK": 1220, "conductivity_W_mK": [1.4, 0.29, 0.23], "birth_K": 299, "valid_T_K": [285, 390], "optical": {}},
+      "cure": {"reactive": true, "existing_alpha": 0.52, "deposited_alpha": 0.13,
+        "law": {"id": "S1 nth order", "model": "nth_order", "A_s_inv": 3.9, "E_J_mol": 6200, "n": 1.25, "temperature_range_K": [285, 390], "alpha_range": [0, 1], "source": "Selected synthetic algorithm benchmark"},
+        "reaction_enthalpy_J_kg": 32000, "enthalpy_basis": "PER_MASS_OF_COMPOSITE"
+      },
+      "mechanical": {"symmetry": "orthotropic", "E_Pa": [3900000000, 2900000000, 2500000000], "G_Pa": [1000000000, 900000000, 850000000], "nu": [0.22, 0.21, 0.19], "cte_per_K": [0.000006, 0.000031, 0.000035], "line_shrinkage_per_alpha": [0.0015, 0.005, 0.008], "gel_alpha": 0.40}
+    },
+    {
+      "id": 2, "name": "Synthetic laminate S2", "classification": "SYNTHETIC_BENCHMARK",
+      "source": "Numerical verification inputs only. No experimental resin or fibre properties.",
+      "thermal": {"density_kg_m3": 1530, "heat_capacity_J_kgK": 1050, "conductivity_W_mK": [1.9, 0.37, 0.26], "birth_K": 298, "valid_T_K": [285, 390], "optical": {}},
+      "cure": {"reactive": true, "existing_alpha": 0.41, "deposited_alpha": 0.08,
+        "law": {"id": "S2 Kamal–Sourour", "model": "kamal_sourour", "A_s_inv": 3.2, "E_J_mol": 6500, "n": 1.1, "A2_s_inv": 7.8, "E2_J_mol": 8000, "m": 1.2, "temperature_range_K": [285, 390], "alpha_range": [0, 1], "source": "Selected synthetic algorithm benchmark"},
+        "reaction_enthalpy_J_kg": 75000, "enthalpy_basis": "PER_MASS_OF_RESIN", "resin_mass_fraction": 0.38
+      },
+      "mechanical": {"symmetry": "isotropic", "E_Pa": 3100000000, "nu": 0.28, "cte_per_K": [0.000026, 0.000026, 0.000026], "line_shrinkage_per_alpha": [0.004, 0.004, 0.004], "gel_alpha": 0.35}
+    }
+  ],
+  "path": {"format": "events_si", "events": [
+    {"kind": "deposit", "layer": 2, "track": "lower_a", "material": 2, "fiber_angle_deg": 0, "width_m": 0.0035, "points_m": [[0, 0.001, 0.0023], [0.008, 0.001, 0.0023]], "speed_m_s": 0.01, "laser_W": 0.075},
+    {"kind": "travel", "points_m": [[0.008, 0.001, 0.0023], [0.008, 0.004, 0.0023]], "speed_m_s": 0.015, "laser_W": 0},
+    {"kind": "deposit", "layer": 2, "track": "lower_b", "material": 1, "fiber_angle_deg": 180, "width_m": 0.0035, "points_m": [[0.008, 0.004, 0.0023], [0, 0.004, 0.0023]], "speed_m_s": 0.0125, "laser_W": 0.055},
+    {"kind": "travel", "points_m": [[0, 0.004, 0.0023], [0.0055, 0, 0.0033]], "speed_m_s": 0.02, "laser_W": 0},
+    {"kind": "deposit", "layer": 3, "track": "upper_cross", "material": 2, "fiber_angle_deg": 90, "width_m": 0.0035, "points_m": [[0.0055, 0, 0.0033], [0.0055, 0.006, 0.0033]], "speed_m_s": 0.0075, "laser_W": 0.064},
+    {"kind": "cool", "points_m": [[0.0055, 0.006, 0.0033]], "duration_s": "6/5", "laser_W": 0}
+  ]},
+  "laser": {"radius_m": 0.0017, "cutoff_sigma": 3, "power_basis": "effective_W", "source": "Synthetic material and process for software testing only."},
+  "boundaries": {"initial_K": 299.5, "ambient_K": 298.5, "film_W_m2K": 22, "release_max_K": 300, "release_max_delta_alpha": 0.008, "fixture": {"type": "clamp_base", "release": "explicit_event"}},
+  "solver": {"max_step_s": "1/8", "checkpoint_steps": null},
+  "resources": {"wall_seconds": 900, "working_GiB": 2, "rss_GiB": 3, "threads": 1},
+  "outputs": {"fields": ["temperature", "alpha", "alpha_rate", "hgen", "energy"]},
+  "results": []
+}

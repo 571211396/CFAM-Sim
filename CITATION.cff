@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use CFAM-Sim in your research, please cite this software and the version used."
+type: software
+title: "CFAM-Sim: Continuous Fiber Additive Manufacturing Simulator"
+version: "1.4.0"
+authors:
+  - family-names: "董"
+    given-names: "万鹏"
+    affiliation: "国防科技创新研究院"
+    email: "wanpengdong@163.com"
+repository-code: "https://github.com/571211396/CFAM-Sim"
+license: GPL-3.0-only
+keywords:
+  - continuous fiber
+  - additive manufacturing
+  - finite element analysis
+  - heat transfer
+  - curing kinetics
+  - residual stress

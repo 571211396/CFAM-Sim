@@ -1,0 +1,74 @@
+{
+  "classification": "SYNTHETIC_BENCHMARK",
+  "cure": {
+    "deposited_alpha": 0.13,
+    "enthalpy_basis": "PER_MASS_OF_COMPOSITE",
+    "existing_alpha": 0.52,
+    "law": {
+      "A_s_inv": 3.9,
+      "E_J_mol": 6200,
+      "alpha_range": [
+        0,
+        1
+      ],
+      "id": "S1 nth order",
+      "model": "nth_order",
+      "n": 1.25,
+      "source": "Selected synthetic algorithm benchmark",
+      "temperature_range_K": [
+        285,
+        390
+      ]
+    },
+    "reaction_enthalpy_J_kg": 32000,
+    "reactive": true
+  },
+  "id": 1,
+  "mechanical": {
+    "E_Pa": [
+      3900000000,
+      2900000000,
+      2500000000
+    ],
+    "G_Pa": [
+      1000000000,
+      900000000,
+      850000000
+    ],
+    "cte_per_K": [
+      6e-06,
+      3.1e-05,
+      3.5e-05
+    ],
+    "gel_alpha": 0.4,
+    "line_shrinkage_per_alpha": [
+      0.0015,
+      0.005,
+      0.008
+    ],
+    "nu": [
+      0.22,
+      0.21,
+      0.19
+    ],
+    "symmetry": "orthotropic"
+  },
+  "name": "Synthetic laminate S1",
+  "source": "Numerical verification inputs only. No experimental resin or fibre properties.",
+  "thermal": {
+    "birth_K": 299,
+    "conductivity_W_mK": [
+      1.4,
+      0.29,
+      0.23
+    ],
+    "density_kg_m3": 1420,
+    "heat_capacity_J_kgK": 1220,
+    "optical": {},
+    "valid_T_K": [
+      285,
+      390
+    ]
+  },
+  "units": "SI"
+}

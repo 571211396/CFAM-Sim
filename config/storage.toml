@@ -1,0 +1,9 @@
+schema_version = 1
+[free_space_gib]
+smoke = 2.0
+standard = 20.0
+large = 320.0
+unknown = 320.0
+
+[historical_basis]
+largest_observed_working_directory_gib = 265.71

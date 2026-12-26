@@ -1,0 +1,1 @@
+from ansys_simulation_agent.apdl_platform.paths import project_path as workspace_path

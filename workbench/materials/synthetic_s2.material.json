@@ -1,0 +1,65 @@
+{
+  "classification": "SYNTHETIC_BENCHMARK",
+  "cure": {
+    "deposited_alpha": 0.08,
+    "enthalpy_basis": "PER_MASS_OF_RESIN",
+    "existing_alpha": 0.41,
+    "law": {
+      "A2_s_inv": 7.8,
+      "A_s_inv": 3.2,
+      "E2_J_mol": 8000,
+      "E_J_mol": 6500,
+      "alpha_range": [
+        0,
+        1
+      ],
+      "id": "S2 Kamal–Sourour",
+      "m": 1.2,
+      "model": "kamal_sourour",
+      "n": 1.1,
+      "source": "Selected synthetic algorithm benchmark",
+      "temperature_range_K": [
+        285,
+        390
+      ]
+    },
+    "reaction_enthalpy_J_kg": 75000,
+    "reactive": true,
+    "resin_mass_fraction": 0.38
+  },
+  "id": 2,
+  "mechanical": {
+    "E_Pa": 3100000000,
+    "cte_per_K": [
+      2.6e-05,
+      2.6e-05,
+      2.6e-05
+    ],
+    "gel_alpha": 0.35,
+    "line_shrinkage_per_alpha": [
+      0.004,
+      0.004,
+      0.004
+    ],
+    "nu": 0.28,
+    "symmetry": "isotropic"
+  },
+  "name": "Synthetic laminate S2",
+  "source": "Numerical verification inputs only. No experimental resin or fibre properties.",
+  "thermal": {
+    "birth_K": 298,
+    "conductivity_W_mK": [
+      1.9,
+      0.37,
+      0.26
+    ],
+    "density_kg_m3": 1530,
+    "heat_capacity_J_kgK": 1050,
+    "optical": {},
+    "valid_T_K": [
+      285,
+      390
+    ]
+  },
+  "units": "SI"
+}
